@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Vendor Performance Scorecard</title>
+    <style>
+        body { font-family: sans-serif; color: #333; }
+        .header { border-bottom: 2px solid #555; padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { margin: 0; font-size: 24px; color: #333; }
+        .meta { font-size: 12px; color: #666; margin-top: 5px; }
+        
+        .section { margin-bottom: 30px; }
+        h2 { font-size: 16px; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 15px; color: #10b981; uppercase; }
+        
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th { background: #f3f4f6; text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+        td { padding: 8px; border-bottom: 1px solid #eee; }
+        
+        .score-box { background: #f9fafb; border: 1px solid #e5e7eb; padding: 20px; border-radius: 5px; text-align: center; margin-bottom: 20px; }
+        .grade { font-size: 48px; font-weight: bold; color: #10b981; display: block; }
+        .grade-label { font-size: 14px; text-transform: uppercase; color: #666; letter-spacing: 1px; }
+
+        .bar-container { width: 100%; background: #eee; height: 10px; border-radius: 5px; margin-top: 5px; }
+        .bar-fill { height: 100%; border-radius: 5px; background: #6366f1; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="float: right; text-align: right;">
+            <h1>Vendor Performance Scorecard</h1>
+            <div class="meta">For: <strong>Acme Corp</strong></div>
+            <div class="meta">Period: Jan 01, 2023 - Dec 31, 2023</div>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+
+    <div class="section">
+        <h2>Overall Rating</h2>
+        <div class="score-box">
+            <span class="grade">A</span>
+            <span class="grade-label">Excellent Performance (94%)</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Performance Metrics</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th width="40%">Category</th>
+                    <th width="15%">Score</th>
+                    <th>Visual</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Quality of Goods/Services</strong></td>
+                    <td>98/100</td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 98%; background-color: #10b981;"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Delivery Timeliness</strong></td>
+                    <td>85/100</td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 85%; background-color: #f59e0b;"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Communication & Responsiveness</strong></td>
+                    <td>95/100</td>
+                    <td>
+                        <div class="bar-container">
+                             <div class="bar-fill" style="width: 95%; background-color: #6366f1;"></div>
+                        </div>
+                    </td>
+                </tr>
+                 <tr>
+                    <td><strong>Pricing Competitiveness</strong></td>
+                    <td>90/100</td>
+                    <td>
+                        <div class="bar-container">
+                             <div class="bar-fill" style="width: 90%; background-color: #6366f1;"></div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Incident History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Reference</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Oct 15, 2023</td>
+                    <td>PO-9912</td>
+                    <td style="color: #f59e0b;">Minor Delay</td>
+                    <td>Delivery delayed by 2 days due to logistics issue. Notification received.</td>
+                </tr>
+                 <tr>
+                    <td>Jun 20, 2023</td>
+                    <td>PO-8821</td>
+                    <td style="color: #10b981;">Commendation</td>
+                    <td>Exceptional support during emergency outage.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+     <div style="margin-top: 50px; font-size: 10px; text-align: center; color: #999;">
+        Generated by {{ config('app.name') }}
+    </div>
+</body>
+</html>

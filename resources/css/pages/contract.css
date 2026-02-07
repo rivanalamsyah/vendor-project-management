@@ -1,0 +1,133 @@
+/* ==========================================================================
+   CONTRACT PAGE STYLES
+   Specific styles for Contract management, document viewer, and clauses
+   ========================================================================== */
+
+/* Contract Preview Frame */
+.contract-viewer {
+    background: white;
+    /* Print-like feel */
+    color: #1a1a1a;
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-xl);
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: 'Times New Roman', Times, serif;
+    /* Traditional contract font toggle */
+    line-height: 1.6;
+    position: relative;
+}
+
+.contract-viewer.modern {
+    font-family: var(--font-sans);
+}
+
+.contract-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 8rem;
+    font-weight: 800;
+    color: rgba(0, 0, 0, 0.03);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Clauses List */
+.clause-list {
+    margin-top: var(--space-xl);
+}
+
+.clause-item {
+    padding: var(--space-md);
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-md);
+    transition: background var(--transition-fast);
+}
+
+.clause-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.clause-number {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-right: var(--space-sm);
+}
+
+/* Signature Section */
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid #eee;
+}
+
+.sig-box {
+    text-align: center;
+}
+
+.sig-line {
+    border-bottom: 2px solid #333;
+    height: 60px;
+    margin-bottom: var(--space-sm);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 5px;
+}
+
+.sig-name {
+    font-weight: 600;
+    font-size: var(--text-sm);
+}
+
+.sig-title {
+    font-size: var(--text-xs);
+    color: #666;
+}
+
+/* Contract Status Sidebar */
+.contract-status-card {
+    padding: var(--space-lg);
+}
+
+.step-indicator {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    opacity: 0.5;
+}
+
+.step.active {
+    opacity: 1;
+}
+
+.step.completed {
+    color: var(--color-secondary);
+    opacity: 1;
+}
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xs);
+    font-weight: 700;
+}

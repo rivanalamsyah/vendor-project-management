@@ -1,0 +1,257 @@
+/* ==========================================================================
+   PRINT OPTIMIZATION STYLES
+   High-quality, ink-saving print styles
+   ========================================================================== */
+
+@media print {
+  /* Base reset for printing */
+  @page {
+    margin: 0.5in;
+    size: A4 portrait;
+  }
+
+  @page :first {
+    margin-top: 0.25in;
+  }
+
+  @page :left {
+    margin-left: 0.75in;
+    margin-right: 0.5in;
+  }
+
+  @page :right {
+    margin-left: 0.5in;
+    margin-right: 0.75in;
+  }
+
+  /* Global print styles */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    font-family: "Georgia", "Times New Roman", serif !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Hide non-essential elements */
+  .sidebar,
+  .topbar,
+  .no-print,
+  .action-buttons,
+  .btn,
+  .nav-item:not(.print-visible),
+  [data-print-hide],
+  .notification-badge,
+  .search-bar,
+  .user-menu {
+    display: none !important;
+  }
+
+  /* Layout adjustments */
+  .main-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* Typography optimization */
+  h1, h2, h3, h4, h5, h6 {
+    color: black !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1 {
+    font-size: 24pt !important;
+    margin-bottom: 0.5in !important;
+    border-bottom: 2pt solid black !important;
+    padding-bottom: 0.25in !important;
+  }
+
+  h2 {
+    font-size: 18pt !important;
+    margin-top: 0.4in !important;
+  }
+
+  /* Cards & containers */
+  .card {
+    border: 1pt solid #ddd !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: white !important;
+    margin-bottom: 0.25in !important;
+  }
+
+  .card-header {
+    background: #f5f5f5 !important;
+    color: black !important;
+    border-bottom: 1pt solid #ccc !important;
+    font-weight: bold !important;
+  }
+
+  /* Tables */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .table th {
+    background-color: #f8f8f8 !important;
+    color: black !important;
+    border-bottom: 2pt solid #000 !important;
+    font-weight: bold !important;
+    padding: 0.125in !important;
+  }
+
+  .table td {
+    border-bottom: 1pt solid #eee !important;
+    padding: 0.1in !important;
+  }
+
+  .table tr:nth-child(even) {
+    background-color: #f9f9f9 !important;
+  }
+
+  /* Badges & status indicators */
+  .badge,
+  .status-badge {
+    border: 1pt solid #000 !important;
+    background: transparent !important;
+    color: black !important;
+    font-weight: normal !important;
+    padding: 2pt 6pt !important;
+    border-radius: 3pt !important;
+  }
+
+  .badge-success { border-color: #28a745 !important; }
+  .badge-warning { border-color: #ffc107 !important; }
+  .badge-danger { border-color: #dc3545 !important; }
+
+  /* Links */
+  a {
+    color: black !important;
+    text-decoration: none !important;
+    border-bottom: 0.5pt dotted #666 !important;
+  }
+
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    color: #666;
+    font-style: italic;
+  }
+
+  a[href^="#"]:after,
+  a[href^="javascript:"]:after {
+    content: "";
+  }
+
+  /* Lists */
+  ul, ol {
+    margin-left: 0.25in !important;
+  }
+
+  /* Images & charts */
+  img {
+    max-width: 100% !important;
+    filter: grayscale(100%) !important;
+    print-color-adjust: exact;
+  }
+
+  .chart-container {
+    border: 1pt solid #ddd !important;
+    padding: 0.125in !important;
+  }
+
+  /* Forms in print view */
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    border: 1pt solid #ccc !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* QR codes and barcodes */
+  .qrcode,
+  .barcode {
+    filter: none !important;
+    print-color-adjust: exact;
+  }
+
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always !important;
+  }
+
+  .page-break-after {
+    page-break-after: always !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid !important;
+  }
+
+  /* Watermark for confidential documents */
+  .confidential:after {
+    content: "CONFIDENTIAL";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 60pt;
+    color: rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  /* Footer with page numbers */
+  body:after {
+    content: "Page " counter(page) " of " counter(pages);
+    position: fixed;
+    bottom: 0;
+    right: 0.5in;
+    font-size: 10pt;
+    color: #666;
+  }
+
+  /* Hide animations and transitions */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Specific print classes */
+.print-only {
+  display: none !important;
+}
+
+@media print {
+  .print-only {
+    display: block !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Print button styling */
+@media screen {
+  .print-btn {
+    position: relative;
+  }
+  
+  .print-btn:after {
+    content: "🖨️";
+    margin-left: 0.5rem;
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,65 @@
+/* ==========================================================================
+   DASHBOARD LAYOUT (Image 2 - Spacious & Modern)
+   ========================================================================== */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: margin-left var(--transition-medium);
+    padding-top: var(--header-height);
+    background-color: var(--color-bg);
+}
+
+.sidebar-collapsed+.main-content,
+.sidebar-collapsed~.main-content {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+.dashboard-container {
+    padding: 2.5rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.welcome-section {
+    margin-bottom: 2.5rem;
+}
+
+.welcome-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-subtitle {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+/* Dashboard Grid matching Image 2 */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    .dashboard-container {
+        padding: 1.5rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
